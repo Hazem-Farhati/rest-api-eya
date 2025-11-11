@@ -19,7 +19,7 @@ process.on("warning", (warning) => {
 //  ****************************************************************************************
 // ---------------------------------- BON AUTH ---------------------------------------------------
 // ********************************** REGISTER *****************************
-userRouter.post("/register", async (req, res) => {
+userRouter.post("/register", registerRules(), Validation, async (req, res) => {
   const { username, nom, prenom, email, password } = req.body;
   try {
     // Vérifier si l'email existe
@@ -30,10 +30,6 @@ userRouter.post("/register", async (req, res) => {
     // Hasher le mot de passe
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
-    // Créer l'utilisateur
-    // const activationToken = jwt.sign({ email }, process.env.SecretOrKey, {
-    //   expiresIn: "1d",
-    // });
     const newUser = new User({
       username,
       nom,
